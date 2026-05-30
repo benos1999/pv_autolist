@@ -1,0 +1,35 @@
+# Secrets — never commit
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# Google OAuth artifacts
+token.pickle
+token.json
+credentials.json
+G_WS/
+WXPYTHON_GUIDE.md
+CLAUDE.md
+.claude/
+old_files/
+AddSheet.py
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Visual Studio
+.vs/
+*.suo
+*.sln
+
+# Runtime artifacts (regenerated each run)
+pv_autolist/input/
+pv_autolist/final_imgs/
+pv_autolist/temp/
+pv_autolist/title_tags.json
+Pipfile
+Pipfile.lock
