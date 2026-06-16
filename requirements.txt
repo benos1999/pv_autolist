@@ -1,0 +1,31 @@
+# pv_autolist — Python dependencies
+# Replaces the incomplete Pipfile. Versions pinned to what the project was last run against;
+# loosen to >= if you prefer. Install:  pip install -r requirements.txt
+
+# ── Analysis (analysis/analysis.ipynb) — no credentials needed to run these ──
+pandas==3.0.2
+numpy==2.4.4
+matplotlib==3.10.9
+seaborn==0.13.2
+openpyxl==3.1.5          # read the .xlsx workbook
+# Notebook tooling (only needed to execute/convert the notebook, not to read it on GitHub):
+nbformat==5.10.4
+nbconvert==7.17.1
+ipykernel==7.2.0
+
+# ── Desktop app (pv_autolist/) ──
+ShopifyAPI==12.7.0
+wxPython==4.2.5
+Pillow==12.2.0
+requests                 # PhotoRoom API + image fetches (pin once confirmed)
+matplotlib               # also used for label rendering (see above)
+
+# ── Image background removal ──
+rembg                    # U²-Net cutout; downloads ~170MB model on first run
+onnxruntime              # rembg runtime (use onnxruntime-gpu for CUDA)
+
+# ── Windows-only ──
+pywin32                  # win32 printing (labels.py); app is Windows-only
+
+# ── Optional ──
+python-dotenv            # paths.py has a shim if this is absent
