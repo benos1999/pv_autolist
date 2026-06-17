@@ -1,16 +1,17 @@
 # Pure Vintage — Management Accounts Analysis (2023/24)
 
 ## Executive Summary
-_3–5 sentences for a hiring manager who won't open the notebook. State the business, the data,
-and the 2–3 punchline findings + recommendations. Suggested figures to quote (from the notebook):_
 
+Pure Vintage is a London vintage and Y2K ("Naughties") clothing reseller trading across roughly ten channels - permanent market stores, seasonal pop-ups, and online platforms. This report reconstructs the 2023/24 management accounts raw data (sales, costs, and inventory, reconciled against the workbook's own Overview tab) to isolate the levers that actually move profit.
 
+The business turned £333,893 of revenue into £22,146 of net profit (6.6%). The foundational economics are strong, with a cost of goods is 18.8% of revenue and platform fees a negligible 1.6%; the binding constraint is fixed overhead, which at £187k is 56% of revenue and the single largest cost. Break-even sits at roughly £318k of revenue, so the year cleared the bar by about £16k. although net profit is reported at £22k. This is likely due to unchaught income or pending transactions.
 
+Two key findings stand out. First, revenue and return are not the same story: Kingston alone is ~49% of revenue but only breaks even on a return basis (ROI 1.09), while smaller market stalls (Portobello 1.41, Loading Bay 1.26) are the efficient earners and the online channels lose money (ROI below 1.0). Second, the constraint is cash, not the P&L: supplier buying returns 5.10 on paper but only 1.99 once unsold stock is counted, against a required 3.90 - capital is trapped in slow inventory (median 35 days to sell, mean 107).
 
-- Revenue **£333,893** across two ranges and ~10 channels.
-- Margin staircase: **81% merchandise → 63% gross (after fees+VAT) → 6.6% net** (after overheads).
-- **Fixed overhead, not fees, is the dominant drag** — reframes the priority toward throughput.
-- **£99k** of listed value tied up in unsold/dead stock; clear sell-through plateau.
+- Revenue £333,893 - net £22,146 (6.6%), break-even ≈ £299k - 318k (as calulated in section 5).
+- Margin staircase: COGS 18.8%, fees 1.6%, VAT 16.8%, fixed overhead 56% - the issue is overhead.
+- Channel return does not revenue: Kingston ~49% of revenue at ROI 1.09; Portobello (1.41) and Loading Bay (1.26) are the efficient channels; online is loss-making.
+- Buying is healthy on paper (supplier ROI 5.10) but 1.99 on a cash basis - capital tied up in slow/dead stock (median 35d, mean 107d to sell).
 
 ## 1. Background & Data
 
@@ -20,17 +21,16 @@ The core of the 2023/24 Pure Vintage management accounts consist of detailed sal
 
 Due to the nature of this industry, the tracking of thousands of unique items can pose challenges to detailed and robust data gathering. An audit of Pure Vintage's data collection system is detailed below. 
 
+
+## 2. Headline Economics
+
 An overview dashboard is available on the 'Overview' sheet and shown here, providing context for this report.
 
 ![Overview](figures/overview.png)
 
-The headline here is visualised in 2a.
+The headline here is visualised below.
 
-### 2a. Headline Economics
-_Walk through the KPI table. Emphasise the three distinct margin levels and that the line-item
-reconstruction ties out to the workbook's own Overview tab (validation = credibility)._
-
-Visualising the collated costs vs annual revenue shows a clear picture. Fees and VAT are unavoidable costs, and a Cost Of Goods and Services (COGS) at 18.8% of revenue is impressive compared to industry benchmarks. Therefore fixed overhead costs account for 60% of costs at the baseline. To improve net profit, costs reduction will have to occur in overheads, and a thorough audit should be comissioned.
+Visualising the collated costs vs annual revenue shows a clear picture. Fees and VAT are unavoidable costs, and a Cost Of Goods and Services (COGS) at 18.8% of revenue is impressive compared to industry benchmarks. Therefore fixed overhead costs account for 60% of costs at the baseline. To improve net profit, costs reduction will have to occur in overheads, and a thorough audit should be commissioned.
 
 ![Margin staircase](figures/03_margin_waterfall.png)
 
@@ -49,7 +49,7 @@ Context is essential to understand the relativity of each stream and ensure our 
 ### 3a. Channel Revenue Share
 
 
-This annual overview paints the dominance of the Kingston revenue stream above all others, acccounting for almost 50% of revenue. Within the business context, Kingston and Brick Lane should be comparable, and yet Kingston produces twice as much revenue. Portobello, Loading Bay, Pop-Up and Upmarket provide modest contributions.
+This annual overview paints the dominance of the Kingston revenue stream above all others, accounting for almost 50% of revenue. Within the business context, Kingston and Brick Lane should be comparable, and yet Kingston produces twice as much revenue. Portobello, Loading Bay, Pop-Up and Upmarket provide modest contributions.
 
 ![Channels](figures/04_channels.png)
 
@@ -57,13 +57,13 @@ This annual overview paints the dominance of the Kingston revenue stream above a
 
 Return on Investment (ROI) represents the total profits divided by costs, including shared costs here, divided proportionally by profit share. If ROI = 1, the profits equal the costs.
 
-This shifts our perspective of channel contribution significantly. While Kingston and Brick Lane provide the majority of revenue, the ROI shows that they only just break even with ROI of 1.09 and 1.00 respectively. Portobello and Loading Bay outperform other channels when considering both ROI and revenue. This can be quantified in 2d.
+This shifts our perspective of channel contribution significantly. While Kingston and Brick Lane provide the majority of revenue, the ROI shows that they only just break even with ROI of 1.09 and 1.00 respectively. Portobello and Loading Bay outperform other channels when considering both ROI and revenue, as quantified in §3c. The online channels, by contrast, are loss-making: the website returns just 0.79 and the other platforms 0.86, both below the break-even line of 1.0 — they cost more to run than they bring in, before even accounting for listing labour.
 
 ![ROI By Stream](figures/ROI_stream.png)
 
-### 3c. Net Profit by Steam Over Time
+### 3c. Net Profit by Stream Over Time
 
-Net profit is the most valuable metric we can track, combining return and revenue to show what makes a difference in real terms. Net profit over the year is shown below for the 4 major and in-person revenue streams. Seasonality is also an important factor in fasion retail, but dedicated analysis requires several years of data. Nonetheless, seasonal trends are visible with dips in profit in January, after the holiday season, and in April & May, the change of season before warmer temperatures in summer.
+Net profit is the most valuable metric we can track, combining return and revenue to show what makes a difference in real terms. Net profit over the year is shown below for the 4 major and in-person revenue streams. Seasonality is also an important factor in fashion retail, but dedicated analysis requires several years of data. Nonetheless, seasonal trends are visible with dips in profit in January, after the holiday season, and in April & May, the change of season before warmer temperatures in summer.
 
 This stacked area chart shows how profitability and revenue interact per channel. Despite Brick Lane having a significantly higher revenue than Portobello, the net profit is frequently equal or greater for Portobello. 
 
@@ -71,87 +71,97 @@ Returning to our original question, a review of whether scaling of high-ROI chan
 
 ![Net Profit By Stream](figures/Net_share.png)
 
-# Supplier & Inventory
+## 4. Supplier & Inventory
+
+The backbone of a vintage clothing company is its supply. Reliably sourcing quality products to fit trends, seasons, and the company's customer base requires a careful eye, and can be simplified with the following analyses. Using stock lists, sales data, and 'Incoming Stock' shipment manifests, important insights of supplier performance can be gained.
 
 ### 4a. Velocity & pricing
+
+'Dead' stock can hinder returns, locks value into non-liquid assets, and can throttle cashflow. This chart shows the distribution of days-to-sale, with a median of 35 days, i.e. 50% of items take longer than 35 days to sell. A long tail shows a large proportion of items going 100+ days without sale. At this point, items are falling out of season and trend cycles, exacerbating this issue. Sell-through analysis can help, but strategies to mobilise this stock is also essential, such as price markdown at 35 days, stock rotation, or adjusting pricing strategy.
+
 ![Velocity vs price](figures/07_velocity_pricing.png)
 
-_Days-to-sale distribution; whether the top price bands sell materially slower (overpricing
-signal). Recommendation on markdown timing / price calibration._
 
 ### 4b. Supplier ROI
+
+The simplest action that can make a real difference to the business P&L is to buy more or less from different suppliers. This chart reduces the dimensionality of the quality of suppliers to something readable. Simply, suppliers in the top right are better, with higher ROIs and sell-through rates (STR). The size and colour of each bubble just provides context, with colour as total profit, and the size showing number of units sold. 
+
+This poses a similar question as with sales channels; which suppliers are profitable, and which are able to scale? This is illustrated by Humberto and Ihor, which both have high total profit, but return is limited - these are clearly expensive to buy as well as to sell, but as the STR is high, it makes them scalable.
+
+Each supplier has to be taken within context, but this chart helps to visualise their respective strengths. However, clear takeaways include buying less from Hassam, Jansher, Beiyuan Glasses, Doug, and VW.
 
 ![Supplier ROI](figures/08_supplier_quadrant.png)
 
 ## 5. Minimum spend
  
+Collating the data from the P&L and supplier ROI analysis, we can reverse engineer minimum revenue and supplier ROI - an extremely valuable benchmark which can be used directly with the overview dashboard to contextualise recent company performance. An important distinction made in the supplier analysis is Supplier Return vs Real return. Real return accounts for all stock purchased including dead stock. This is important for cashflow purposes, but creates skew in analysis, as if a big shipment had just been delivered, the ROI would plummet. Required Supplier ROI refers to non-real return.
+
 ![Minimum Spend Flowchart](figures/minimum_spend.png)
 
 ## 6. Recommendations
-_Bullet the 3–4 recommendations from the notebook's findings cell, each one line, each tied to the
-section that evidences it._
 
-Reccomendations:
-Increase AMH/PVW supply, as well as naughties revenue
-Kingston lacks in months where Loading Bay does well, are resources be reallocated
-Brick Lane is a loss maker, remove if possible
+Each recommendation is tied to the section that evidences it and, where possible, quantified.
 
-Improve Inventory tracking, as could offer powerful tool, especially with high required spend on stock
+1. Treat fixed overhead as the primary lever. Overhead is £187k — 56% of revenue and the largest single cost, dwarfing the £5.3k of platform fees. With net profit at just £22k, even a 5% overhead reduction could lift net profit by roughly 40%. Commission an overhead audit before pursuing marginal pricing gains.
+
+2. Reallocate effort toward high-ROI channels. Portobello (1.41) and Loading Bay (1.26) earn more per pound spent than the revenue-dominant Kingston (1.09). They are also seasonally complementary: Loading Bay peaks December–March, exactly when Kingston dips into the red (January). This is of course subject to real-world context - Some channels are not easily scalable.
+
+3. Seriously consider the viability of Brick Lane and online. Brick Lane is the #2 revenue stream yet only breaks even (ROI 1.00), and the two online streams actively lose money (Website 0.79, Online Platforms 0.86) on negligible volume. Investigate Brick Lane's cost base (rent and staffing relative to Kingston), and either fix online P&L or wind it down. 
+
+4. Consider the quality of suppliers carefully. Increase spend with AMH and PVW (high sell-through and high ROI — scalable), and cap or cut the low-sell-through suppliers accumulating dead stock (Beiyuan Glasses, Hassam, Jansher, Doug, VW). Consider emploting benchmarks, e.g. ROI ≥ 3.90 and STR ≥ 75%.
+
+5. Improve mobilisation of slow stock. Supplier return is 5.10 on a P&L basis but only 1.99 in terms of cash flow - this is capital locked in unsold inventory. Introduce a markdown scheme and a scheduled cutoff beyond a certain date to convert dead stock back into working capital.
+
+6. Invest in greater inventory & sales tracking. Item-level and sale-level tracking can return deep insights which may catalyse movement in challenging areas of the business, such as alleviating the dead stock burden. Identifying where things go wrong is the best way to prevent them.
 
 ## Methods & caveats
-_Lift from the notebook's closing cell: single business / one year; the three margin definitions;
-data-cleaning (negative days-to-sale dropped, Type casing normalised, small-sample filters);
-STR can exceed 100% where stock sold spans periods._
+
+- Single business, one trading year (2023/24) — directional, not generalisable.
+- Three margin levels are kept distinct: merchandise margin (`price − cost`), gross
+  profit in the accounts' sense (the per-line `Profit` column, after fees & VAT, which sums to
+  the Overview "Gross Profit"), and net profit (after fixed overheads, taken from the
+  Overview tab — fixed costs aren't allocated to line items).
+- A few negative `days-to-sale` values (data entry) were dropped; `Type` casing was normalised.
+- Supplier and QC views are filtered to ≥20–30 items to avoid small-sample noise.
 
 ---
 
-<!-- SKELETON — an honest engineering self-review. The point of this part is to show judgement:
-     for each item use the pattern  CURRENT → WHY IT SHIPPED → HOW I'D REFACTOR.
-     Source material: CLAUDE.md "Known structural debt" + the books/ scripts. -->
-
 # Engineering audit & refactor notes
 
-> _Intro: this is a deliberate self-review of the system that produced the data above. It's here to
-> show I can critique my own code and prioritise improvements — not a list of excuses. Framing: what
-> exists, why it was acceptable under real-world time pressure, and what I'd change now._
+The system that produced the data above was built and run under real time pressure, and it shows in places. This is a deliberate self-review of where the code is weak, why it shipped that way, and what I would change now. The point is not to list excuses - it is to be honest about the trade-offs and to prioritise the fixes that actually matter.
 
 ## Summary table
-<!-- A quick scan: issue | severity | effort. 5–8 rows. -->
+
 | Area | Issue | Severity | Effort |
 |------|-------|----------|--------|
-| _orders_update.py_ | _duplicated try/except blocks, bare `except:`_ | _High_ | _Med_ |
-| _details panels_ | _`on_post` does too much (create+label+CSV+print+nav)_ | _Med_ | _Med_ |
-| _tagging.on_extract_ | _not pure; mutates wx widgets + writes JSON_ | _Med_ | _Low_ |
-| _state_ | _`title_tags.json` as IPC instead of a typed object_ | _Med_ | _Med_ |
-| _deps_ | _Pipfile incomplete vs actual imports_ | _Low_ | _Low_ |
+| `orders_update.py` | Duplicated try/except blocks, bare `except:` | High | Med |
+| Details panels | `on_post` does too much (create + label + CSV + print + nav) | Med | Med |
+| `tagging.on_extract` | Not pure; mutates wx widgets and writes JSON | Med | Low |
+| State | `title_tags.json` as IPC instead of a typed object | Med | Med |
+| Dependencies | Pipfile incomplete vs actual imports | Low | Low |
 
-## A1. `books/orders_update.py` — the worst offender
-<!-- CURRENT: ~280 lines, the PV and Naughties branches are near-identical, nested try/except
-     with bare `except:` swallowing everything, `datetime` imported twice (module + names).
-     WHY: written under deadline to get the month-end numbers out.
-     REFACTOR: one parameterised `write_orders(session, locations, channels, writer)`; a single
-     `apportion_price()` helper replacing the duplicated price-split; named exceptions; pull the
-     channel/Y2K routing into a small classifier. Add a top-of-file docstring. -->
+## A1. `books/orders_update.py`
 
-## A2. Fat panel handlers — `details_panel.on_post` (and the online twin)
-<!-- CURRENT: one handler does product creation + label gen + CSV append + print + page switch.
-     REFACTOR: extract a `post_listing()` service called by MainFrame between `details_done`
-     and the page switch; handler keeps only widget I/O. -->
+It runs to around 280 lines, and the two halves - the Pure Vintage and Naughties branches - are near-identical copies of each other. Errors are caught with nested, bare `except:` blocks that swallow everything, which makes a failed month-end run hard to diagnose, and `datetime` is imported twice. It shipped this way because it was written under deadline to get the month-end numbers out, and once it worked I never went back to it.
+
+The fix is to collapse the two branches into one parameterised `write_orders(session, locations, channels, writer)`, pull the duplicated price-split into a single `apportion_price()` helper, replace the bare excepts with named exceptions, and move the channel/Y2K routing into a small classifier. A top-of-file docstring would help too.
+
+## A2. `details_panel.on_post`
+
+`details_panel.on_post`, and its online twin, does far too much in one place - it creates the Shopify product, generates the label, appends the CSV row, prints, and switches the page, all from a single handler. That makes it hard to test and hard to change one step without disturbing the rest. I would pull the real work into a `post_listing()` service called from MainFrame between `details_done` and the page switch, leaving the handler to deal only with the widgets.
 
 ## A3. `tagging.on_extract` should be pure
-<!-- CURRENT: takes wx text controls, writes back to widgets, and writes title_tags.json as a
-     side effect. REFACTOR: `extract_tags(title) -> ListingTags`; widget I/O moves to the panel. -->
+
+`tagging.on_extract` takes the wx text controls as arguments, writes back into the widgets, and writes `title_tags.json` as a side effect. It works, but it tangles the tag logic up with the UI, so neither can be tested on its own. The cleaner shape is `extract_tags(title) -> ListingTags` returning a plain object, with all the widget reading and writing kept in the panel where it belongs.
 
 ## A4. Replace `title_tags.json` IPC with a `ListingState` dataclass
-<!-- CURRENT: panels communicate by reading/writing a JSON file on disk. REFACTOR: a typed
-     in-memory dataclass passed through the flow; serialise only at the Shopify boundary. -->
+
+Panels currently talk to each other by reading and writing `title_tags.json` on disk. It was the quickest way to pass state between pages, but a JSON file is a fragile channel for something that only needs to live in memory for the length of one listing. I would replace it with a typed `ListingState` dataclass passed through the flow, and only serialise at the Shopify boundary where it is actually needed.
 
 ## A5. Smaller items
-<!-- labels.print_label magic 300 → derive from bmp.size / make a param.
-     requirements.txt to replace the incomplete Pipfile.
-     Test coverage: none today — note the 2–3 highest-value units to test first
-     (tag extraction, price apportionment, stock_list row coercion). -->
+
+A few loose ends. `labels.print_label` has a magic `300` baked into it that is really printer-specific - it should be derived from `bmp.size` or passed in as a parameter. The `Pipfile` was incomplete against what the code actually imports, which is why there is now a `requirements.txt`. And there are no tests at all today; if I added a handful, the highest-value units to cover first are tag extraction, price apportionment, and the stock-list row coercion - the last two because they feed straight into the numbers in this report.
 
 ## What I'd do first
-<!-- 1–2 sentences prioritising: highest value-to-effort = (1) orders_update refactor + a couple
-     of unit tests on the price-apportionment logic, since that feeds the published analysis. -->
+
+If I only had an afternoon, I would refactor `orders_update.py` and put a couple of unit tests around the price-apportionment logic. That is the code feeding the published analysis, so getting it wrong quietly corrupts every figure above it - which makes it the clearest case of value for effort.
