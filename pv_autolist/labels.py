@@ -1,48 +1,3 @@
-"""Label image generation + printing.
-
-This is the renamed, focused replacement for PV_AutolistTest.py — the
-"Test" in the current filename is misleading (plan §4: "'Test' in a
-filename implies a test suite. This module IS the labels-and-images
-library.").
-
-Public surface (proposed):
-
-  create_label(
-      price: str,
-      size: str,
-      era: str,
-      notes: str,
-      barcode: str,
-      sku: str,
-  ) -> Path
-      Render the matplotlib + Code128 barcode label and save to
-      FINAL_IMGS_DIR / "label.jpeg". Return the path.
-      Replaces PV_AutolistTest.create_label (lines ~148-197).
-
-  print_label(label_path: Path) -> None
-      Win32 print of the label. Replaces PV_AutolistTest.print_label
-      (lines ~200-219).
-
-Plan §4 fixes to apply during the port:
-
-  - print_label() currently draws at (0, 0, printer_size[0], 300). The
-    `300` is a magic number tied to one specific label printer. Derive
-    from bmp.size or accept as a parameter.
-
-  - Barcode imports are scattered — `import barcode` + `barcode.writer
-    .ImageWriter()`. Replace with `from barcode.writer import ImageWriter`
-    once at the top and stop using the `barcode` module name as a runtime
-    reference.
-
-  - Drop duplicate imports — `from PIL import Image` appears three times in
-    the current file. (Plan §3.)
-
-The image-processing functions in the same file (create_image, photoroom,
-make_collage) move to images.py, not here. labels.py is JUST the label
-rendering and printing.
-"""
-
-
 import matplotlib.pyplot as plt
 import matplotlib.transforms as mpl
 from io import BytesIO
@@ -69,7 +24,6 @@ def create_label(price="", size="",era="", notes="", abarcode="", sku=""):
     ax.set_ylim(0,2.2)
     # Adjust positions based on available information
     y_position = 2.1
-    # Add era text
     
     # Add price text
     if price:
@@ -92,7 +46,6 @@ def create_label(price="", size="",era="", notes="", abarcode="", sku=""):
     # Generate barcode image and paste onto plot
     if abarcode:
         barcode_image = Code128(abarcode, writer=ImageWriter()).render(writer_options={"text_distance": 0, "font_size": 0, "module_height": 2, "quiet_zone":0})
-    #    #Image.open(barcode_image).save('barcodeeee')
         ax.imshow(barcode_image, aspect='equal', extent=(0, 1, 1, 0.3))
 
     # Add SKU text

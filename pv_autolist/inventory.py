@@ -1,11 +1,9 @@
-"""Stock-list CSV append."""
-
 import csv
 from pv_autolist.paths import STOCK_LIST_PATH, TITLE_TAGS_PATH
 import json
 import datetime
 
-def update_stock_list(inventory_dict: dict) -> None:
+def update_stock_list(inventory_dict):
       with open(TITLE_TAGS_PATH, 'r') as f:
             properties = json.load(f)
 

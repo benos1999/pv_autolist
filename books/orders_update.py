@@ -73,7 +73,6 @@ with open(ORDERS_DIR / "n_orders.csv", 'w', newline='') as n_csvfile:
             line_prices = []
             line_ids = []
             for item in order.line_items:
-                print([item.title,item.sku])
                 if item.sku == None or item.sku=='':
                     skus.append(item.title)
                 else:
@@ -82,14 +81,12 @@ with open(ORDERS_DIR / "n_orders.csv", 'w', newline='') as n_csvfile:
                 line_prices.append(item.price)
                 line_ids.append(item.id)
             actual_prices = []
-            print(skus)
             for sku, price, line_id in zip(skus, line_prices, line_ids):
                 if source == 'website':
                         continue
 
                 try:
                     if df.loc[df['SKU'] == str(sku)]['Brand'].item() == 'Y2K' or source == 'Naughties BL':    #or str(sku[0]) == 'N':
-                        print('Y2K item')
                         try:
 
                             n_writer.writerow({
@@ -119,7 +116,6 @@ with open(ORDERS_DIR / "n_orders.csv", 'w', newline='') as n_csvfile:
 
 
                     else:
-                        print('not N or Y2K')
                         try:
 
                             writer.writerow({
@@ -148,7 +144,6 @@ with open(ORDERS_DIR / "n_orders.csv", 'w', newline='') as n_csvfile:
                             })
                 except ValueError:
                     if str(sku[0]) == 'N':
-                        print('"N" detected')
                         try:
 
                             n_writer.writerow({
@@ -177,7 +172,6 @@ with open(ORDERS_DIR / "n_orders.csv", 'w', newline='') as n_csvfile:
                                 })
 
                     else:
-                        print('')
                         try:
 
                                 writer.writerow({

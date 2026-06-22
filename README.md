@@ -13,7 +13,7 @@ report in /analysis.
   barcode label, and an inventory row written to a stock list. Automated ETL scripts which are designed to run on cron jobs are also included.
 - **The analysis** - the 2023/24 management accounts (£333,893 revenue) that tracks the
   margin from 81% at the merchandise level down to 6.6% net, ranks suppliers by return, and sizes
-  the capital sitting in dead stock. Calculations are made in an Excel workbook and presented in REPORT.md
+  the capital sitting in dead stock. Calculations are made in an Excel workbook and presented in REPORT.md.
 - Both parts were used in the real business. The data is published with the owner's permission.
 
 ## How the system fits together

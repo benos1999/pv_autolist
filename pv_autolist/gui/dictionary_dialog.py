@@ -1,19 +1,3 @@
-"""Dictionary editor panel.
-
-Two modes:
-
-- Mid-flow: launched by MainFrame.extract_done when find_unknown_properties
-  returns one or more (category, value) pairs. The user attaches each unknown
-  to a canonical in the corresponding dict, or skips it.
-
-- Free-form: launched from SelectorFrame's "Edit Dictionaries" button. Empty
-  queue; user adds whatever they want, hits Done to return.
-
-Both modes share the same UI; `populate(queue)` toggles which buttons make
-sense. The Open-in-Notepad button always opens whatever the category combo
-currently has selected.
-"""
-
 import os
 
 import wx
@@ -69,11 +53,10 @@ class DictionaryFrame(wx.Panel):
         self.SetSizer(sizer)
 
     def populate(self, queue):
-        """`queue` is a list of (category, value) tuples — or [] for free-form."""
         self.queue = list(queue)
         self.status.SetLabel("")
         if self.queue:
-            self._show_head()
+            self.show_head()
             self.skip_button.Show()
         else:
             self.progress.SetLabel("Free-form edit — add entries and click Done.")
@@ -82,7 +65,7 @@ class DictionaryFrame(wx.Panel):
             self.skip_button.Hide()
         self.Layout()
 
-    def _show_head(self):
+    def show_head(self):
         category, word = self.queue[0]
         total = len(self.queue)
         self.progress.SetLabel(f"Unknown 1/{total}: {category} = '{word}'")
@@ -108,13 +91,13 @@ class DictionaryFrame(wx.Panel):
         add_synonym(category, canonical, synonyms)
         self.status.SetLabel(f"Added {synonyms} -> {canonical} in {category}.json")
         if self.queue:
-            self._advance()
+            self.advance()
 
-    def _advance(self):
+    def advance(self):
         if self.queue:
             self.queue.pop(0)
         if self.queue:
-            self._show_head()
+            self.show_head()
         else:
             self.on_done()
 

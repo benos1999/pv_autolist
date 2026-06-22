@@ -1,11 +1,3 @@
-"""Page 2 (online flow): image preview with per-image controls + listing details.
-
-Differs from RetailDetailsPanel by giving each thumbnail Rotate / Hide /
-Refresh buttons. Refresh applies only to the cutout slots (afront/back) and
-re-runs PhotoRoom against the matching INPUT_DIR original (BiRefNet was the
-first pass; Refresh is the explicit fallback).
-"""
-
 import csv
 import json
 import logging
@@ -23,13 +15,13 @@ from pv_autolist.paths import (
 
 logger = logging.getLogger(__name__)
 
-_VALID_EXTS = ('jpg', 'jpeg', 'png')
-_THUMB = 200
+VALID_EXTS = ('jpg', 'jpeg', 'png')
+THUMB = 200
 
 
-def _sorted_inputs():
+def sorted_inputs():
     paths = []
-    for ext in _VALID_EXTS:
+    for ext in VALID_EXTS:
         paths.extend(INPUT_DIR.glob(f"*.{ext}"))
         paths.extend(INPUT_DIR.glob(f"*.{ext.upper()}"))
     seen = set()
@@ -42,8 +34,8 @@ def _sorted_inputs():
     return uniq
 
 
-class _Slot:
-    __slots__ = ("label", "path", "original", "model", "hidden", "bmp", "container")
+class Slot:
+    slots = ("label", "path", "original", "model", "hidden", "bmp", "container")
 
     def __init__(self, label, path, original, model):
         self.label = label
@@ -59,7 +51,7 @@ class OnlineDetailsPanel(wx.Panel):
     def __init__(self, parent, on_done):
         super().__init__(parent)
         self.on_done = on_done
-        self._slots: list[_Slot] = []
+        self._slots: list[Slot] = []
 
         self.title = wx.StaticText(self, label="")
         font = wx.Font(18, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
@@ -123,21 +115,21 @@ class OnlineDetailsPanel(wx.Panel):
             self.sl_d = list(csv.DictReader(f))[-1]
 
         result = processing.wait_for_completion()
-        originals = _sorted_inputs()
+        originals = sorted_inputs()
 
         self._slots = []
         if result.get("afront"):
             orig = originals[0] if len(originals) > 0 else None
-            self._slots.append(_Slot("afront", result["afront"], orig, "rembg"))
+            self._slots.append(Slot("afront", result["afront"], orig, "rembg"))
         if result.get("back"):
             orig = originals[1] if len(originals) > 1 else None
-            self._slots.append(_Slot("back", result["back"], orig, "rembg"))
+            self._slots.append( Slot("back", result["back"], orig, "rembg"))
         for i, p in enumerate(result.get("details", [])):
             idx = i + 2
             orig = originals[idx] if idx < len(originals) else None
-            self._slots.append(_Slot(f"detail_{i + 1:03d}", p, orig, None))
+            self._slots.append(Slot(f"detail_{i + 1:03d}", p, orig, None))
 
-        self._render_slots()
+        self.render_slots()
 
         self.sku.SetValue(str(int(self.sl_d['SKU']) + 1))
         self.supplier.SetValue(self.sl_d['Supplier'])
@@ -145,24 +137,24 @@ class OnlineDetailsPanel(wx.Panel):
 
         self.Layout()
 
-    def _render_slots(self):
+    def render_slots(self):
         self.image_sizer.Clear(delete_windows=True)
         for i, slot in enumerate(self._slots):
             container = wx.BoxSizer(wx.VERTICAL)
             slot.container = container
 
-            slot.bmp = wx.StaticBitmap(self, wx.ID_ANY, self._thumbnail(slot))
+            slot.bmp = wx.StaticBitmap(self, wx.ID_ANY, self.thumbnail(slot))
             container.Add(slot.bmp, 0, wx.ALL, 5)
 
             label = wx.StaticText(self, label=f"{slot.label} ({slot.model or '—'})")
             container.Add(label, 0, wx.ALL, 2)
 
             rotate_btn = wx.Button(self, label="Rotate")
-            rotate_btn.Bind(wx.EVT_BUTTON, lambda evt, idx=i: self._on_rotate(idx))
+            rotate_btn.Bind(wx.EVT_BUTTON, lambda evt, idx=i: self.on_rotate(idx))
             container.Add(rotate_btn, 0, wx.ALL, 2)
 
             hide_btn = wx.Button(self, label="Hide" if not slot.hidden else "Unhide")
-            hide_btn.Bind(wx.EVT_BUTTON, lambda evt, idx=i, b=hide_btn: self._on_toggle_hide(idx, b))
+            hide_btn.Bind(wx.EVT_BUTTON, lambda evt, idx=i, b=hide_btn: self.on_toggle_hide(idx, b))
             container.Add(hide_btn, 0, wx.ALL, 2)
 
             if slot.label in ("afront", "back"):
@@ -173,28 +165,28 @@ class OnlineDetailsPanel(wx.Panel):
             self.image_sizer.Add(container, 0, wx.ALL, 5)
         self.Layout()
 
-    def _thumbnail(self, slot: _Slot) -> wx.Bitmap:
-        wx_img = wx.Image(str(slot.path.resolve()), wx.BITMAP_TYPE_ANY).Rescale(_THUMB, _THUMB)
+    def thumbnail(self, slot):
+        wx_img = wx.Image(str(slot.path.resolve()), wx.BITMAP_TYPE_ANY).Rescale(THUMB, THUMB)
         if slot.hidden:
             wx_img = wx_img.ConvertToGreyscale()
         return wx.Bitmap(wx_img)
 
-    def _refresh_thumbnail(self, slot: _Slot):
+    def refresh_thumbnail(self, slot):
         if slot.bmp is not None:
-            slot.bmp.SetBitmap(self._thumbnail(slot))
+            slot.bmp.SetBitmap(self.thumbnail(slot))
 
-    def _on_rotate(self, idx: int):
+    def on_rotate(self, idx):
         slot = self._slots[idx]
         images.rotate_in_place(slot.path, 90)
-        self._refresh_thumbnail(slot)
+        self.refresh_thumbnail(slot)
 
-    def _on_toggle_hide(self, idx: int, button: wx.Button):
+    def on_toggle_hide(self, idx, button):
         slot = self._slots[idx]
         slot.hidden = not slot.hidden
         button.SetLabel("Unhide" if slot.hidden else "Hide")
-        self._refresh_thumbnail(slot)
+        self.refresh_thumbnail(slot)
 
-    def _on_refresh(self, idx: int):
+    def on_refresh(self, idx):
         slot = self._slots[idx]
         if slot.original is None:
             logger.warning("No original image to refresh from for slot %s", slot.label)
@@ -206,7 +198,7 @@ class OnlineDetailsPanel(wx.Panel):
             logger.exception("PhotoRoom refresh failed for %s", slot.label)
             return
         slot.model = "photoroom"
-        self._render_slots()
+        self.render_slots()
 
     def on_post(self, event):
         with open(TITLE_TAGS_PATH, 'r') as f:

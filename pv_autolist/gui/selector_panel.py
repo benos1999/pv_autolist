@@ -1,38 +1,8 @@
-"""Page 1: title input → extract tags → confirm/edit → Next.
-
-Class: ExtractorPanel(wx.Panel)
-
-Replaces retail_lister.PropertyExtractorFrame (lines ~82-228).
-
-Key changes from the current code:
-
-  - Subclass wx.Panel, not wx.Frame. The current class is a frame, which
-    is why MainFrame's Simplebook is broken (plan §1e: "wx.Frame cannot be
-    a Simplebook page").
-    Note: a recent linter edit already changed retail_lister's class to
-    `class PropertyExtractorFrame(wx.Panel)` — keep that direction here.
-
-  - Do not load JSON dicts inline. Call tagging.load_dicts() and
-    tagging.extract_tags() — the panel only renders inputs/outputs.
-
-  - On Next, push the resulting ListingState into MainFrame (via a
-    callback or a shared state object) and ask MainFrame to switch pages.
-    Do NOT write title_tags.json. The current code uses that file as IPC
-    between frames (plan §2: "JSON files as IPC between frames. That's
-    just shared state — pass it through the constructor.").
-
-  - Drop the dead `func="a"` parameter on event handlers (plan §3).
-
-  - Use isinstance(value, list), not `type(value) == list` (plan §3).
-"""
 import os
 
 import wx
 
 from pv_autolist.paths import PACKAGE_DIR
-
-### The ExtractorPanel is responsible for rendering the title input box, the "Extract" button, and the text controls to display the extracted properties (color, brand, type, feature, size). When the user clicks "Extract", 
-# it calls on_extract() with the input text and the text controls to populate. When the user clicks "Next", it calls self.on_done(None) to signal completion and switch to the next panel (DetailsPanel), which will handle displaying the details form and posting to Shopify.
 
 class SelectorFrame(wx.Panel):
     def __init__(self, parent, on_done):
@@ -51,9 +21,6 @@ class SelectorFrame(wx.Panel):
         self.retail_button = wx.Button(self, label="List for Retail")
         self.retail_button.Bind(wx.EVT_BUTTON, lambda evt: self.on_done("retail"))
 
-        # Create text controls to display the extracted properties
-        
-       
         #Add sizer
         self.ver_sizer = wx.BoxSizer(wx.VERTICAL)
         

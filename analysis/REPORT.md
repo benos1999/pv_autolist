@@ -114,54 +114,64 @@ Each recommendation is tied to the section that evidences it and, where possible
 
 6. Invest in greater inventory & sales tracking. Item-level and sale-level tracking can return deep insights which may catalyse movement in challenging areas of the business, such as alleviating the dead stock burden. Identifying where things go wrong is the best way to prevent them.
 
-## Methods & caveats
+## Methods & Considerations
 
-- Single business, one trading year (2023/24) — directional, not generalisable.
-- Three margin levels are kept distinct: merchandise margin (`price − cost`), gross
-  profit in the accounts' sense (the per-line `Profit` column, after fees & VAT, which sums to
-  the Overview "Gross Profit"), and net profit (after fixed overheads, taken from the
-  Overview tab — fixed costs aren't allocated to line items).
-- A few negative `days-to-sale` values (data entry) were dropped; `Type` casing was normalised.
-- Supplier and QC views are filtered to ≥20–30 items to avoid small-sample noise.
+- Single business, one trading year (2023/24).
+- Three margin levels: merchandise margin (price − cost), gross profit in the accounts' sense (Sales price - cost of goods - fees - VAT), and net profit (after fixed overheads, taken from the Overview tab; fixed costs aren't allocated to line items).
+- A few inconsistencies in tagging creates anomolies: negative days-to-sale, > 100% margins or STRs. These have been excluded where possible.
+- Supplier-level calculations are filtered to ≥20–30 items to avoid small-sample noise.
+- Iventory shipment tracking began in April 2022, but the stock list goes back as far as December 2020. Inventory velocity analysis is not possible for items between these dates.
 
 ---
 
-# Engineering audit & refactor notes
+# Engineering Audit & Refactor Notes
 
-The system that produced the data above was built and run under real time pressure, and it shows in places. This is a deliberate self-review of where the code is weak, why it shipped that way, and what I would change now. The point is not to list excuses - it is to be honest about the trade-offs and to prioritise the fixes that actually matter.
+The system that produced the data above was built and run under real time and budget constraints. This is a deliberate self-review of where the code has weaknesses, why it was shipped in that condition, and what I would change now. This is a retrospective audit with an improved technical skillset and the benefit of hindsight. Much of this program was built using AI assistance in an advisory capacity, as it was before models had significant generative coding capabilities. I will review each file individually, and cover global issues in a seperate section.
 
-## Summary table
+Some fixes have been made for the sake of publication, such as removing hardcoded filepaths, values, and API keys, as well as clearing of debugging artefacts like print statements.
 
-| Area | Issue | Severity | Effort |
-|------|-------|----------|--------|
-| `orders_update.py` | Duplicated try/except blocks, bare `except:` | High | Med |
-| Details panels | `on_post` does too much (create + label + CSV + print + nav) | Med | Med |
-| `tagging.on_extract` | Not pure; mutates wx widgets and writes JSON | Med | Low |
-| State | `title_tags.json` as IPC instead of a typed object | Med | Med |
-| Dependencies | Pipfile incomplete vs actual imports | Low | Low |
 
-## A1. `books/orders_update.py`
+## Global Issues
 
-It runs to around 280 lines, and the two halves - the Pure Vintage and Naughties branches - are near-identical copies of each other. Errors are caught with nested, bare `except:` blocks that swallow everything, which makes a failed month-end run hard to diagnose, and `datetime` is imported twice. It shipped this way because it was written under deadline to get the month-end numbers out, and once it worked I never went back to it.
+1. **Modularity** - Code is often repeated to account for differences in listing processes between Shopify stores and listing type. This is an issue across the program and should be broken down into functions
+2. **Error Handling** - There is almost no error handling, bar some naked `except:` blocks. Given this is intended for non-technical users, error handling would be essential to prevent crashing and debugging. 
+3. **Inter-panel Context** - The program currently saves extracted text features between panels by reading and writing to title_tags.json, which is inefficient at best. This should be refactored to write to a dataclass.
+4. **Testing** - Testing would assist with the modularity of the program, as it incorporates several dependencies.
+5. **Improvements** - Features such as fuzzy matching, improved photo manipulation, and a review page could all improve the software's robustness. It also risks becoming over-specific, should there be changes to listing styles or systems within the business.
+6. **Hygeine** - Variable naming is non-descriptive and ambiguous.
+7. **Shipability** - There are still several local dependencies for shared assets, such as the stock list filepath. This makes installation on multiple devices challenging.
 
-The fix is to collapse the two branches into one parameterised `write_orders(session, locations, channels, writer)`, pull the duplicated price-split into a single `apportion_price()` helper, replace the bare excepts with named exceptions, and move the channel/Y2K routing into a small classifier. A top-of-file docstring would help too.
+## Per-file Review
 
-## A2. `details_panel.on_post`
+### `books/orders_update.py`
 
-`details_panel.on_post`, and its online twin, does far too much in one place - it creates the Shopify product, generates the label, appends the CSV row, prints, and switches the page, all from a single handler. That makes it hard to test and hard to change one step without disturbing the rest. I would pull the real work into a `post_listing()` service called from MainFrame between `details_done` and the page switch, leaving the handler to deal only with the widgets.
+It is consituted of two halves of almost identical code, covering 2 seperate Shopify API endpoints for 2 different stores - Pure Vintage and Naughties. Errors also remain uncaught. This should be reduced to one function, with the store and listing style passed in as parameters.
 
-## A3. `tagging.on_extract` should be pure
+### `books/stock_list_update.py`
+
+This uses 3 `for` loops, with one being nested - this is error-prone and expensive. There is a lot of awkward datatype manipulation which is uneccesary and are artifacts from rushed debugging.
+
+### `pv_autolist/images.py`
+
+Well broken down into functions, but with ambigupus filenaming, which requires images to input in a very specific order. Allowing for selection of images in the gui would create a more intuitive program.
+
+### `pv_autolist/inventory.py`
+
+Simple one-function file. It does not check if the csv exists prior to accessing it, and has no error handling block which could lead to a crash.
+
+### `pv_autolist/labels.py`
+
+`print_label` has a hard-coded `300` printer-specific, which should be derived from `bmp.size` or passed in as a parameter. Limits would also need to be imposed on 'notes' text length to avoid overlap with other features.
+
+
+### `pv_autolist/shopify_client.py`
+
+Handles shopify API calls in a robust way, but again lacks error handling in a naturally fragile part of the process.
+
+### `pv_autolist/tagging.py`
 
 `tagging.on_extract` takes the wx text controls as arguments, writes back into the widgets, and writes `title_tags.json` as a side effect. It works, but it tangles the tag logic up with the UI, so neither can be tested on its own. The cleaner shape is `extract_tags(title) -> ListingTags` returning a plain object, with all the widget reading and writing kept in the panel where it belongs.
 
-## A4. Replace `title_tags.json` IPC with a `ListingState` dataclass
+### `pv_autolist/gui/`
 
-Panels currently talk to each other by reading and writing `title_tags.json` on disk. It was the quickest way to pass state between pages, but a JSON file is a fragile channel for something that only needs to live in memory for the length of one listing. I would replace it with a typed `ListingState` dataclass passed through the flow, and only serialise at the Shopify boundary where it is actually needed.
-
-## A5. Smaller items
-
-A few loose ends. `labels.print_label` has a magic `300` baked into it that is really printer-specific - it should be derived from `bmp.size` or passed in as a parameter. The `Pipfile` was incomplete against what the code actually imports, which is why there is now a `requirements.txt`. And there are no tests at all today; if I added a handful, the highest-value units to cover first are tag extraction, price apportionment, and the stock-list row coercion - the last two because they feed straight into the numbers in this report.
-
-## What I'd do first
-
-If I only had an afternoon, I would refactor `orders_update.py` and put a couple of unit tests around the price-apportionment logic. That is the code feeding the published analysis, so getting it wrong quietly corrupts every figure above it - which makes it the clearest case of value for effort.
+The gui is fairly formulaic code, so does not have many areas in need of improvement. There are some areas where non-gui code is executed within these scripts, which should be separated to external functions. `details_panel.on_post` also does far too much in one place - it creates the Shopify product, generates the label, appends the CSV row, prints, and switches the page, all from a single event.
