@@ -4,20 +4,20 @@
 
 Pure Vintage is a London vintage and Y2K ("Naughties") clothing reseller trading across roughly ten channels - permanent market stores, seasonal pop-ups, and online platforms. This report reconstructs the 2023/24 management accounts raw data (sales, costs, and inventory, reconciled against the workbook's own Overview tab) to isolate the levers that actually move profit.
 
-The business turned £333,893 of revenue into £22,146 of net profit (6.6%). The foundational economics are strong, with a cost of goods is 18.8% of revenue and platform fees a negligible 1.6%; the binding constraint is fixed overhead, which at £187k is 56% of revenue and the single largest cost. Break-even sits at roughly £318k of revenue, so the year cleared the bar by about £16k. although net profit is reported at £22k. This is likely due to unchaught income or pending transactions.
+The business turned £333,893 of revenue into £22,146 of net profit (6.6%). The foundational economics are strong, with cost of goods at 18.8% of revenue and platform fees a negligible 1.6%; the binding constraint is fixed overhead, which at £187k is 56% of revenue and the single largest cost. Break-even sits at roughly £318k of revenue, so the year cleared the bar by about £16k, although net profit is reported at £22k. This is likely due to uncaught income or pending transactions.
 
 Two key findings stand out. First, revenue and return are not the same story: Kingston alone is ~49% of revenue but only breaks even on a return basis (ROI 1.09), while smaller market stalls (Portobello 1.41, Loading Bay 1.26) are the efficient earners and the online channels lose money (ROI below 1.0). Second, the constraint is cash, not the P&L: supplier buying returns 5.10 on paper but only 1.99 once unsold stock is counted, against a required 3.90 - capital is trapped in slow inventory (median 35 days to sell, mean 107).
 
-- Revenue £333,893 - net £22,146 (6.6%), break-even ≈ £299k - 318k (as calulated in section 5).
+- Revenue £333,893 - net £22,146 (6.6%), break-even ≈ £299k - 318k (as calculated in section 5).
 - Margin staircase: COGS 18.8%, fees 1.6%, VAT 16.8%, fixed overhead 56% - the issue is overhead.
-- Channel return does not revenue: Kingston ~49% of revenue at ROI 1.09; Portobello (1.41) and Loading Bay (1.26) are the efficient channels; online is loss-making.
+- Channel return does not follow revenue: Kingston ~49% of revenue at ROI 1.09; Portobello (1.41) and Loading Bay (1.26) are the efficient channels; online is loss-making.
 - Buying is healthy on paper (supplier ROI 5.10) but 1.99 on a cash basis - capital tied up in slow/dead stock (median 35d, mean 107d to sell).
 
 ## 1. Background & Data
 
-The aim of this analysis is to uncover insights which can be directly and immediately actioned, over observational, nice-to-know insights. There is wide scope for valuable analyses to be made here, but will focus on those which employ the richest and most detailed data.
+The aim of this analysis is to uncover insights which can be directly and immediately actioned, over observational, nice-to-know insights. There is wide scope for valuable analyses to be made here, but this report will focus on those which employ the richest and most detailed data.
 
-The core of the 2023/24 Pure Vintage management accounts consist of detailed sales and inventory data with qualitative tagging and financial attributes such as per-item fees, profit, and return. Monthly P&L and weekly cashflows are also included. These have been cross-referenced and joined to perform analysis on areas of the business with meaningful impact, notably supplier return analysis and per-revenue-stream P&L.
+The core of the 2023/24 Pure Vintage management accounts consists of detailed sales and inventory data with qualitative tagging and financial attributes such as per-item fees, profit, and return. Monthly P&L and weekly cashflows are also included. These have been cross-referenced and joined to perform analysis on areas of the business with meaningful impact, notably supplier return analysis and per-revenue-stream P&L.
 
 Due to the nature of this industry, the tracking of thousands of unique items can pose challenges to detailed and robust data gathering. An audit of Pure Vintage's data collection system is detailed below. 
 
@@ -30,7 +30,7 @@ An overview dashboard is available on the 'Overview' sheet and shown here, provi
 
 The headline here is visualised below.
 
-Visualising the collated costs vs annual revenue shows a clear picture. Fees and VAT are unavoidable costs, and a Cost Of Goods and Services (COGS) at 18.8% of revenue is impressive compared to industry benchmarks. Therefore fixed overhead costs account for 60% of costs at the baseline. To improve net profit, costs reduction will have to occur in overheads, and a thorough audit should be commissioned.
+Visualising the collated costs vs annual revenue shows a clear picture. Fees and VAT are unavoidable costs, and a Cost Of Goods and Services (COGS) at 18.8% of revenue is impressive compared to industry benchmarks. Therefore fixed overhead costs account for 60% of costs at the baseline. To improve net profit, cost reduction will have to occur in overheads, and a thorough audit should be commissioned.
 
 ![Margin staircase](figures/03_margin_waterfall.png)
 
@@ -49,7 +49,7 @@ Context is essential to understand the relativity of each stream and ensure our 
 ### 3a. Channel Revenue Share
 
 
-This annual overview paints the dominance of the Kingston revenue stream above all others, accounting for almost 50% of revenue. Within the business context, Kingston and Brick Lane should be comparable, and yet Kingston produces twice as much revenue. Portobello, Loading Bay, Pop-Up and Upmarket provide modest contributions.
+This annual overview paints the dominance of the Kingston revenue stream above all others, accounting for almost 50% of revenue. Within the business context, Kingston and Brick Lane should be comparable, and yet Kingston produces twice as much revenue. Portobello, Loading Bay and Pop-up provide modest contributions.
 
 ![Channels](figures/04_channels.png)
 
@@ -108,7 +108,7 @@ Each recommendation is tied to the section that evidences it and, where possible
 
 3. Seriously consider the viability of Brick Lane and online. Brick Lane is the #2 revenue stream yet only breaks even (ROI 1.00), and the two online streams actively lose money (Website 0.79, Online Platforms 0.86) on negligible volume. Investigate Brick Lane's cost base (rent and staffing relative to Kingston), and either fix online P&L or wind it down. 
 
-4. Consider the quality of suppliers carefully. Increase spend with AMH and PVW (high sell-through and high ROI — scalable), and cap or cut the low-sell-through suppliers accumulating dead stock (Beiyuan Glasses, Hassam, Jansher, Doug, VW). Consider emploting benchmarks, e.g. ROI ≥ 3.90 and STR ≥ 75%.
+4. Consider the quality of suppliers carefully. Increase spend with AMH and PVW (high sell-through and high ROI — scalable), and cap or cut the low-sell-through suppliers accumulating dead stock (Beiyuan Glasses, Hassam, Jansher, Doug, VW). Consider employing benchmarks, e.g. ROI ≥ 3.90 and STR ≥ 75%.
 
 5. Improve mobilisation of slow stock. Supplier return is 5.10 on a P&L basis but only 1.99 in terms of cash flow - this is capital locked in unsold inventory. Introduce a markdown scheme and a scheduled cutoff beyond a certain date to convert dead stock back into working capital.
 
@@ -118,15 +118,15 @@ Each recommendation is tied to the section that evidences it and, where possible
 
 - Single business, one trading year (2023/24).
 - Three margin levels: merchandise margin (price − cost), gross profit in the accounts' sense (Sales price - cost of goods - fees - VAT), and net profit (after fixed overheads, taken from the Overview tab; fixed costs aren't allocated to line items).
-- A few inconsistencies in tagging creates anomolies: negative days-to-sale, > 100% margins or STRs. These have been excluded where possible.
+- A few inconsistencies in tagging create anomalies: negative days-to-sale, > 100% margins or STRs. These have been excluded where possible.
 - Supplier-level calculations are filtered to ≥20–30 items to avoid small-sample noise.
-- Iventory shipment tracking began in April 2022, but the stock list goes back as far as December 2020. Inventory velocity analysis is not possible for items between these dates.
+- Inventory shipment tracking began in April 2022, but the stock list goes back as far as December 2020. Inventory velocity analysis is not possible for items between these dates.
 
 ---
 
 # Engineering Audit & Refactor Notes
 
-The system that produced the data above was built and run under real time and budget constraints. This is a deliberate self-review of where the code has weaknesses, why it was shipped in that condition, and what I would change now. This is a retrospective audit with an improved technical skillset and the benefit of hindsight. Much of this program was built using AI assistance in an advisory capacity, as it was before models had significant generative coding capabilities. I will review each file individually, and cover global issues in a seperate section.
+The system that produced the data above was built and run under real time and budget constraints. This is a deliberate self-review of where the code has weaknesses, why it was shipped in that condition, and what I would change now. This is a retrospective audit with an improved technical skillset and the benefit of hindsight. Much of this program was built using AI assistance in an advisory capacity, as it was before models had significant generative coding capabilities. I will review each file individually, and cover global issues in a separate section.
 
 Some fixes have been made for the sake of publication, such as removing hardcoded filepaths, values, and API keys, as well as clearing of debugging artefacts like print statements.
 
@@ -138,22 +138,22 @@ Some fixes have been made for the sake of publication, such as removing hardcode
 3. **Inter-panel Context** - The program currently saves extracted text features between panels by reading and writing to title_tags.json, which is inefficient at best. This should be refactored to write to a dataclass.
 4. **Testing** - Testing would assist with the modularity of the program, as it incorporates several dependencies.
 5. **Improvements** - Features such as fuzzy matching, improved photo manipulation, and a review page could all improve the software's robustness. It also risks becoming over-specific, should there be changes to listing styles or systems within the business.
-6. **Hygeine** - Variable naming is non-descriptive and ambiguous.
+6. **Hygiene** - Variable naming is non-descriptive and ambiguous.
 7. **Shipability** - There are still several local dependencies for shared assets, such as the stock list filepath. This makes installation on multiple devices challenging.
 
 ## Per-file Review
 
 ### `books/orders_update.py`
 
-It is consituted of two halves of almost identical code, covering 2 seperate Shopify API endpoints for 2 different stores - Pure Vintage and Naughties. Errors also remain uncaught. This should be reduced to one function, with the store and listing style passed in as parameters.
+It is constituted of two halves of almost identical code, covering 2 separate Shopify API endpoints for 2 different stores - Pure Vintage and Naughties. Errors also remain uncaught. This should be reduced to one function, with the store and listing style passed in as parameters.
 
 ### `books/stock_list_update.py`
 
-This uses 3 `for` loops, with one being nested - this is error-prone and expensive. There is a lot of awkward datatype manipulation which is uneccesary and are artifacts from rushed debugging.
+This uses 3 `for` loops, with one being nested - this is error-prone and expensive. There is a lot of awkward datatype manipulation which is unnecessary and is an artifact of rushed debugging.
 
 ### `pv_autolist/images.py`
 
-Well broken down into functions, but with ambigupus filenaming, which requires images to input in a very specific order. Allowing for selection of images in the gui would create a more intuitive program.
+Well broken down into functions, but with ambiguous file naming, which requires images to be input in a very specific order. Allowing for selection of images in the gui would create a more intuitive program.
 
 ### `pv_autolist/inventory.py`
 
@@ -161,7 +161,7 @@ Simple one-function file. It does not check if the csv exists prior to accessing
 
 ### `pv_autolist/labels.py`
 
-`print_label` has a hard-coded `300` printer-specific, which should be derived from `bmp.size` or passed in as a parameter. Limits would also need to be imposed on 'notes' text length to avoid overlap with other features.
+`print_label` has a hard-coded `300`, a printer-specific value, which should be derived from `bmp.size` or passed in as a parameter. Limits would also need to be imposed on 'notes' text length to avoid overlap with other features.
 
 
 ### `pv_autolist/shopify_client.py`

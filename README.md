@@ -85,7 +85,7 @@ pv_autolist/                     the desktop app (GUI + service modules)
 |   |_  types.json 
 |   |_  feature.json 
 |   |_  sizes.json                 
-|   |_  y2k*.json                    alternate dictionary set for womensweat
+|   |_  y2k*.json                    alternate dictionary set for womenswear
 |   |_  title_tags.json              inter-panel listing state
 |   |_  unknown_word.json            scratch for unresolved words
 |_  input/                         raw photos staged for the current listing 
